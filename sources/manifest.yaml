@@ -1,0 +1,65 @@
+# Manifest des sources brutes — peages-france
+#
+# Une entrée par couple (opérateur, grille tarifaire). Chaque entrée est
+# rejouable : `peages collect-all` télécharge le fichier avec son checksum,
+# `peages pipeline` parse, valide et exporte.
+#
+# Champs :
+#   operateur      identifiant (aprr, area, cofiroute, asf, sanef, sapn)
+#   url            URL du document source
+#   fichier        nom de destination dans sources/raw/
+#   format         format brut (pdf, txt)
+#   date_effet     date d'effet des tarifs (YYYY-MM-DD)
+#   checksum       SHA-256 attendu (saisi après collecte, vide au 1er passage)
+
+sources:
+  - operateur: aprr
+    url: https://voyage.aprr.fr/sites/default/files/2026-02/TARIFS_APRR.pdf
+    fichier: TARIFS_APRR.pdf
+    format: pdf
+    date_effet: "2026-02-01"
+    checksum: "f05dfa58cb4ffba8b940b95319186fbf60f86d3791dce6a9df0919946b635d14"
+
+  - operateur: area
+    url: https://voyage.aprr.fr/sites/default/files/2026-02/TARIFS_AREA.pdf
+    fichier: TARIFS_AREA.pdf
+    format: pdf
+    date_effet: "2026-02-01"
+    checksum: "e395aa88784cdcd960253213364c0dd4e82237b4b565cb1569a0642af220516b"
+
+  - operateur: cofiroute
+    url: https://public-content.vinci-autoroutes.com/PDF/Tarifs-peage-Cofiroute/Cofiroute-Guide-tarifaire-2026.pdf
+    fichier: Cofiroute-Guide-tarifaire-2026.pdf
+    format: pdf
+    date_effet: "2026-02-01"
+    checksum: "d8443adcc6f037e87a7f1b5c42730081e7ef45d78b45bffa0d72edd7c3ee433a"
+
+  - operateur: asf
+    url: https://public-content.vinci-autoroutes.com/PDF/Tarifs-peage-asf/Tarifs_ASF.txt
+    fichier: Tarifs_ASF.txt
+    format: txt
+    date_effet: "2026-06-01"
+    checksum: "37d6934275ac40ab9c97abfdfcdbc7724ce2250d0573cf6332be95346d58d01f"
+
+  - operateur: sanef
+    url: https://autoroutes.sanef.com/sites/default/files/2026-01/2026_02-Grille-Sanef.pdf
+    fichier: Grille-Sanef.pdf
+    format: pdf
+    date_effet: "2026-02-01"
+    checksum: "373b55bd4f4ff77d995f8ff26c543807478252fc13d79cb9f73b024fbd17bc66"
+
+  - operateur: sapn
+    url: https://autoroutes.sanef.com/sites/default/files/2026-01/2026_02-Grille-SAPN.pdf
+    fichier: Grille-SAPN.pdf
+    format: pdf
+    date_effet: "2026-02-01"
+    checksum: "f8a7468306f5c9979040c40c04db3ce6f910d4e7cb0c79311b447465c08a58d4"
+
+# Référentiels (non tarifaires) — géocodage des gares.
+referentiels:
+  - nom: gares-peage-2025
+    url: https://data.gouv.fr/api/1/datasets/r/1fe9691f-dfd6-4ffb-89f2-5fbf42d47530
+    fichier: gares-peage-2025.csv
+    checksum: "e70ebf3d57c550eb8e0b9583aba697273b6089d72bdfd2515a595248e18937ec"
+    licence: ODC-BY 1.0 — Ministère de la Transition écologique
+

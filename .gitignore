@@ -10,9 +10,12 @@ venv/
 # Données temporaires / brutes téléchargées
 /tmp/
 .cache/
-sources/raw/*.pdf
-sources/raw/*.html
+# Documents bruts téléchargés (reconstructibles via `make collect-all`)
+sources/raw/*
 !sources/raw/.gitkeep
+
+# Données générées (reconstructibles via `make pipeline`)
+/data/
 
 # OS / éditeurs
 .DS_Store

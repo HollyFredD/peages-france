@@ -27,8 +27,47 @@ Opérateurs ciblés en priorité :
 - Code : MIT (`LICENSE`)
 - Données : ODbL-1.0 (`LICENSE-DATA`)
 
-Les données géographiques issues d'OpenStreetMap restent soumises à ODbL et exigent l'attribution « © OpenStreetMap contributors ».
+Les données géographiques issues d'OpenStreetMap (barrières OSM via Overpass et compléments Nominatim) restent soumises à ODbL et exigent l'attribution « © OpenStreetMap contributors ». Le géocodage principal utilise le référentiel ministériel des gares de péage (ODC-BY 1.0, Ministère de la Transition écologique).
 
 ## État du projet
 
-Amorçage du dépôt — architecture et pipeline à construire.
+Pipeline opérationnel pour les 5 opérateurs ciblés (APRR, AREA, COFIROUTE, ASF, SANEF/SAPN) :
+collecte (manifest + checksums), parsing PDF/txt, validation, exports CSV/JSON/Parquet, tests et CI.
+
+```bash
+make install        # crée le venv et installe le paquet
+make collect-all    # télécharge sources/raw/ et vérifie les SHA-256
+make pipeline       # parse → validation → export dans data/exports/
+make geo            # table des gares normalisées + géocodage (source ministérielle ODC-BY)
+make serve          # API FastAPI sur http://127.0.0.1:8000 (docs : /docs)
+make check-updates  # vérifie en ligne si les sources du manifest ont changé
+make test           # tests unitaires (les tests d'intégration nécessitent sources/raw/)
+```
+
+### Mise à jour annuelle
+
+1. Mettre à jour les URL et `date_effet` dans `sources/manifest.yaml`.
+2. `make check-updates` pour détecter les changements de documents (checksum distant).
+3. `make collect-all` (ou `peages collect-all --force`) pour télécharger et enregistrer les nouveaux checksums.
+4. `make pipeline` puis `make geo`.
+5. `peages diff data/exports/<ancien>.parquet data/exports/<nouveau>.parquet` pour les variations et alertes de régression (> 20 % par défaut).
+
+### API et loader
+
+```bash
+curl http://127.0.0.1:8000/version
+curl "http://127.0.0.1:8000/tarifs?depart=allaines&arrivee=amberieu&classe=1"
+curl "http://127.0.0.1:8000/gares?operateur=aprr"
+```
+
+```python
+import peages_france as peages
+
+peages.get_tarif("ALLAINES", "AMBERIEU", classe=1)
+peages.get_tarifs(operateur="aprr", limit=10)
+peages.get_gares(operateur="aprr")
+```
+
+Les exports sont lus depuis `PEAGES_DATA_DIR` (défaut : `data/exports`).
+
+Voir `PLAN.md` (feuille de route) et `sources/inventory.md` (sources, parsers, limites connues).

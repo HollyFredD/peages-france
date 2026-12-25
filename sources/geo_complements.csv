@@ -1,0 +1,39 @@
+nom_brut,nom_normalise,lat,lon,source_geo,methode,precision,prioritaire
+BAYONNE MOUSSEROLLES,BAYONNE MOUSSEROLLES,43.482811,-1.462142,nominatim-osm,approx-commune,commune,non
+BAYONNE NORD,BAYONNE NORD,43.494514,-1.473666,nominatim-osm,approx-commune,commune,non
+BAYONNE-S JEAN LUZ N,BAYONNE S JEAN LUZ N,43.387219,-1.663695,nominatim-osm,approx-commune,commune,non
+BAYONNE-ST GEOURS M.,BAYONNE SAINT GEOURS M,43.687909,-1.237929,nominatim-osm,approx-commune,commune,non
+ST GEOURS DE MAREMNE,SAINT GEOURS DE MAREMNE,43.687909,-1.237929,nominatim-osm,approx-commune,commune,non
+BIARRITZ BARRIERE,BIARRITZ BARRIERE,43.471144,-1.552728,nominatim-osm,approx-commune,commune,non
+BRIVE,BRIVE,45.158498,1.533239,nominatim-osm,approx-commune,commune,non
+MARTRES TOLOSANE,MARTRES TOLOSANE,43.197955,1.010283,nominatim-osm,approx-commune,commune,non
+MURS ERIGNE,MURS ERIGNE,47.399204,-0.536115,nominatim-osm,approx-commune,commune,non
+PERIGUEUX,PERIGUEUX,45.184021,0.716039,nominatim-osm,approx-commune,commune,non
+PERIGUEUX EST,PERIGUEUX EST,45.184021,0.716039,nominatim-osm,approx-commune,commune,non
+ROCHEFORT,ROCHEFORT,45.936659,-0.96164,nominatim-osm,approx-commune,commune,non
+URT-BRISCOUS,URT BRISCOUS,43.494267,-1.291308,nominatim-osm,approx-commune,commune,non
+BEAUMONT SUR SARTHE,BEAUMONT SUR SARTHE,48.22648,0.132823,nominatim-osm,approx-commune,commune,non
+DRUYE (CANDE),DRUYE,47.307621,0.537,nominatim-osm,approx-commune,commune,non
+EPERNAY,EPERNAY,49.042561,3.952866,nominatim-osm,approx-commune,commune,non
+EVRON,EVRON,48.15606,-0.402976,nominatim-osm,approx-commune,commune,non
+FONTENAY LE COMTE,FONTENAY LE COMTE,46.466077,-0.8064,nominatim-osm,approx-commune,commune,non
+LE MANS CENTRE UNIVERSITE,LE MANS CENTRE UNIVERSITE,48.007385,0.196785,nominatim-osm,approx-commune,commune,non
+NANTES,NANTES,47.218637,-1.554136,nominatim-osm,approx-commune,commune,non
+SAINT MAIXENT / LUSIGNAN,SAINT MAIXENT,46.409657,-0.20186,nominatim-osm,approx-commune,commune,non
+SILLE LE GUILLAUME / MAMERS,SILLE LE GUILLAUME,48.18413,-0.127576,nominatim-osm,approx-commune,commune,non
+SILLE LE GUILLAUME / SABLE,SILLE LE GUILLAUME,48.18413,-0.127576,nominatim-osm,approx-commune,commune,non
+FREYMING-MERLEBACH (A320),FREYMING MERLEBACH,49.146944,6.818483,nominatim-osm,approx-commune,commune,non
+MEAUX (A140) / CRECY N°16,MEAUX,48.958271,2.877354,nominatim-osm,approx-commune,commune,non
+METZ (A31),METZ,49.119696,6.176355,nominatim-osm,approx-commune,commune,non
+BONNIÈRES-SUR-SEINE (A13a),BONNIERES SUR SEINE,49.037481,1.580977,nominatim-osm,approx-commune,commune,non
+CAEN,CAEN,49.18134,-0.363561,nominatim-osm,approx-commune,commune,non
+CHAUFOUR N°15 à GAILLON N°17,CHAUFOUR,49.16056,1.333613,nominatim-osm,approx-commune,commune,non
+CHENARD N°1 (A29),CHENARD,49.373287,0.213505,nominatim-osm,approx-commune,commune,non
+CRIQUEBEUF N°20 à MAISON-BRÛLEE N°24 / ROUEN LES ESSARTS (A139),CRIQUEBEUF,49.305787,1.09653,nominatim-osm,approx-commune,commune,non
+LA HAIE-TONDUE N°29,LA HAIE TONDUE,49.260223,0.108408,nominatim-osm,approx-commune,commune,non
+LA RIVIÈRE-SAINT-SAUVEUR N°3 (A29),LA RIVIERE SAINT SAUVEUR,49.407611,0.271635,nominatim-osm,approx-commune,commune,non
+LE HAVRE N°5 / A131,LE HAVRE,49.493898,0.107973,nominatim-osm,approx-commune,commune,non
+POISSY / ORGEVAL N°7 à MANTES-SUD N°12,POISSY,48.9175,1.96982,nominatim-osm,approx-commune,commune,non
+"PONT L'EVÊQUE, DEAUVILLE (A132)",PONT L EVEQUE,49.284983,0.183257,nominatim-osm,approx-commune,commune,non
+TOULOUSE OUEST,TOULOUSE OUEST,43.604464,1.444243,nominatim-osm,approx-commune,commune,oui
+TOURS CENTRE,TOURS CENTRE,47.3941,0.6848,nominatim-osm,approx-commune,commune,oui
