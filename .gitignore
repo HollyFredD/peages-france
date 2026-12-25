@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Données temporaires / brutes téléchargées
+/tmp/
+.cache/
+sources/raw/*.pdf
+sources/raw/*.html
+!sources/raw/.gitkeep
+
+# OS / éditeurs
+.DS_Store
+*.swp
+.idea/
+.vscode/
