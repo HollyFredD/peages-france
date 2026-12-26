@@ -74,7 +74,7 @@ Voir `PLAN.md` (feuille de route) et `sources/inventory.md` (sources, parsers, l
 
 ## Site web (`web/`)
 
-Site statique (carte, recherche, calcul de trajet, FR/EN/JA). `make web` génère `web/data.json`, `make web-serve` le sert sur http://localhost:8080, `node --test web/route.test.js` compare le calcul aux prix officiels. Pour publier : copier le contenu de `web/` chez l'hébergeur.
+Site statique (carte, recherche, calcul de trajet, FR/EN/JA). `make web` régénère `web/data.json` (versionné : à recommiter après une mise à jour des tarifs), `make web-serve` le sert sur http://localhost:8080, `node --test web/route.test.js` compare le calcul aux prix officiels. Pour publier : copier le contenu de `web/` chez l'hébergeur.
 
 Les trajets sans tarif direct sont composés à partir des liaisons sans péage déclarées dans `sources/liaisons_libres.csv` ; les prix officiels absents des grilles sont dans `sources/tarifs_complements.csv`.
 
