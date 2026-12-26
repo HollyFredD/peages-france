@@ -1,4 +1,4 @@
-.PHONY: install lint test test-all pipeline collect-all check-updates geo serve validate clean
+.PHONY: web web-serve install lint test test-all pipeline collect-all check-updates geo serve validate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -41,3 +41,9 @@ validate:
 
 clean:
 	rm -rf .pytest_cache .ruff_cache dist build
+
+web:
+	$(PY) scripts/build_web_data.py
+
+web-serve: web
+	python3 -m http.server 8080 -d web
