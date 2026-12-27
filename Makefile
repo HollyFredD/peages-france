@@ -1,4 +1,4 @@
-.PHONY: web web-serve install lint test test-all pipeline collect-all check-updates geo serve validate clean
+.PHONY: web web-serve install lint lint-scripts test test-all pipeline collect-all check-updates geo serve validate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -11,6 +11,10 @@ install:
 
 lint:
 	.venv/bin/ruff check src tests
+
+lint-scripts:
+	bash -n proxmox/*.sh proxmox/lib/*.sh
+	@if command -v shellcheck >/dev/null; then shellcheck -x proxmox/*.sh proxmox/lib/*.sh; else echo "shellcheck absent (bash -n uniquement)"; fi
 
 test:
 	.venv/bin/pytest -q -m "not integration"

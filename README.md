@@ -78,4 +78,14 @@ Site statique (carte, recherche, calcul de trajet, FR/EN/JA). `make web` régén
 
 Les trajets sans tarif direct sont composés à partir des liaisons sans péage déclarées dans `sources/liaisons_libres.csv` ; les prix officiels absents des grilles sont dans `sources/tarifs_complements.csv`.
 
+## Déploiement sur Proxmox (LXC)
+
+Un installateur interactif (whiptail) crée un container LXC Debian et déploie le site, l'API, le pipeline complet et son rafraîchissement hebdomadaire :
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HollyFredD/peages-france/main/proxmox/peages.sh)"
+```
+
+Voir [`proxmox/README.md`](proxmox/README.md) pour le détail (options, mode non-interactif, mises à jour, désinstallation).
+
 Le site compare aussi le prix « d’une traite » avec 1 à 3 sorties/entrées aux échangeurs de la route. APRR et AREA publient les distances (gares sûres) ; ailleurs la position est estimée et signalée « à vérifier ».
