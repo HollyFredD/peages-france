@@ -40,8 +40,12 @@ log() { printf '[%s] %s\n' "$(date '+%F %T')" "$*"; }
 if [[ "$REBUILD_ONLY" -eq 0 ]]; then
   log "Vérification des sources distantes (check-updates)..."
   if ! "$PEAGES" check-updates; then
-    log "Sources modifiées ou erreur réseau : reconstruction annulée, données existantes conservées."
-    exit 1
+    # Une source peut être inaccessible depuis ce réseau (ex. challenge
+    # Cloudflare sur autoroutes.sanef.com) ou avoir réellement changé.
+    # Dans les deux cas, on continue avec les documents locaux : collect-all
+    # ci-dessous vérifie leur checksum contre le manifest avant tout rebuild.
+    log "ATTENTION : check-updates signale une source modifiée ou inaccessible (détail ci-dessus)."
+    log "Poursuite avec les documents locaux validés par le manifest."
   fi
 fi
 

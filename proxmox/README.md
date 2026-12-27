@@ -96,8 +96,17 @@ ou le démarrage de l'API échoue. La reconstruction des données se fait dans u
 dossier de staging : en cas d'échec, les derniers exports valides restent servis.
 
 Le timer `peages-refresh.timer` vérifie chaque lundi si les documents sources
-ont changé (`peages check-updates`). Si une source a changé sans mise à jour du
-manifest, il journalise l'alerte et **conserve les données existantes**.
+ont changé (`peages check-updates`), puis rejoue collecte + pipeline + site avec
+bascule atomique des exports. Si une source a changé ou est inaccessible, il
+journalise l'alerte et poursuit avec les documents locaux dont les checksums
+correspondent au manifest.
+
+> **Note SANEF/SAPN** : `autoroutes.sanef.com` est protégé par un challenge
+> Cloudflare qui peut bloquer `httpx`/`curl` (HTTP 403) depuis un serveur. Si
+> `peages collect-all` échoue sur `Grille-Sanef.pdf` / `Grille-SAPN.pdf`,
+> récupérez ces deux PDF depuis un navigateur puis déposez-les dans
+> `/opt/peages-france/sources/raw/` (les checksums du manifest sont vérifiés
+> au passage suivant), puis relancez `update --data-only`.
 
 ### Exposition via un reverse proxy
 
