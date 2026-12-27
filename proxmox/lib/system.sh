@@ -137,4 +137,7 @@ install_update_command() {
     "${APP_DIR}/proxmox/peages-refresh.sh" 2>/dev/null || true
   ln -sf "${APP_DIR}/proxmox/peages-update.sh" /usr/local/bin/peages-update
   ln -sf "${APP_DIR}/proxmox/peages-update.sh" /usr/local/bin/update
+  # pct exec utilise un PATH minimal (/sbin:/bin:/usr/sbin:/usr/bin) : lien
+  # supplémentaire dans /usr/bin pour que `pct exec <CTID> -- peages-update` marche.
+  ln -sf "${APP_DIR}/proxmox/peages-update.sh" /usr/bin/peages-update
 }

@@ -84,12 +84,14 @@ journalctl -u peages-refresh -n 50
 ### Mises à jour
 
 ```bash
-pct exec <CTID> -- update                    # menu interactif
-pct exec <CTID> -- update --full             # apt upgrade + git + pip + rebuild
-pct exec <CTID> -- update --app-only         # git + pip + rebuild
-pct exec <CTID> -- update --data-only        # check-updates + pipeline + site
-pct exec <CTID> -- update --app-only --no-ui # sans TUI (cron/SSH)
+pct exec <CTID> -- peages-update                    # menu interactif
+pct exec <CTID> -- peages-update --full             # apt upgrade + git + pip + rebuild
+pct exec <CTID> -- peages-update --app-only         # git + pip + rebuild
+pct exec <CTID> -- peages-update --data-only        # check-updates + pipeline + site
+pct exec <CTID> -- peages-update --app-only --no-ui # sans TUI (cron/SSH)
 ```
+
+Dans le container (`pct enter <CTID>`), `update` et `peages-update` sont aussi disponibles.
 
 `update` fait un rollback automatique vers le commit précédent si `pip install`
 ou le démarrage de l'API échoue. La reconstruction des données se fait dans un

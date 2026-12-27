@@ -596,9 +596,9 @@ echo -e "  ${C_DIM}API${C_END}             : ${C_CYAN}http://${IP:-<IP>}:${APP_P
 echo
 echo -e "  ${C_BOLD}Prochaines étapes :${C_END}"
 echo -e "    1. ${C_BOLD}pct enter $CTID${C_END}     ${C_DIM}# entrer dans le container${C_END}"
-echo -e "    2. ${C_BOLD}pct exec $CTID -- update --data-only${C_END}  ${C_DIM}# reconstruire les données${C_END}"
-echo -e "    3. ${C_BOLD}pct exec $CTID -- update${C_END}               ${C_DIM}# menu de mise à jour${C_END}"
+echo -e "    2. ${C_BOLD}pct exec $CTID -- peages-update --data-only${C_END}  ${C_DIM}# reconstruire les données${C_END}"
+echo -e "    3. ${C_BOLD}pct exec $CTID -- peages-update${C_END}               ${C_DIM}# menu de mise à jour${C_END}"
 echo -e "    4. ${C_BOLD}pct exec $CTID -- journalctl -u peages-refresh${C_END}  ${C_DIM}# logs du refresh hebdo${C_END}"
 echo
-echo -e "  ${C_DIM}Mise à jour future :${C_END} ${C_BOLD}pct exec $CTID -- update${C_END}"
+echo -e "  ${C_DIM}Mise à jour future :${C_END} ${C_BOLD}pct exec $CTID -- peages-update${C_END}"
 echo
