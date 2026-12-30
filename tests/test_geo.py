@@ -9,6 +9,7 @@ import pytest
 from peages_france.geo import (
     _candidate_keys,
     _official_keys,
+    ensure_osm_cache,
     match_gare,
     normalize_name,
     slugify,
@@ -77,6 +78,35 @@ def test_geocodage_fichier_officiel():
     m = match_gare("BOULOGNE EST (péage d'Herquelingue)", by_key)
     assert m is not None
     assert 49.5 < m.lat < 51.5 and -5.0 < m.lon < 10.0
+
+
+def test_ensure_osm_cache_existant_ne_telecharge_pas(tmp_path, monkeypatch):
+    cache = tmp_path / "osm.json"
+    cache.write_text("{}", encoding="utf-8")
+
+    def boom(*args, **kwargs):
+        raise AssertionError("ne doit pas télécharger un cache existant")
+
+    monkeypatch.setattr("peages_france.geo.fetch_osm_toll_booths", boom)
+    assert ensure_osm_cache(cache) == cache
+
+
+def test_ensure_osm_cache_absent_telecharge(tmp_path, monkeypatch):
+    cache = tmp_path / "osm.json"
+
+    def fake_fetch(dest):
+        dest.write_text('{"elements": []}', encoding="utf-8")
+        return dest
+
+    monkeypatch.setattr("peages_france.geo.fetch_osm_toll_booths", fake_fetch)
+    assert ensure_osm_cache(cache) == cache
+    assert cache.exists()
+
+
+def test_ensure_osm_cache_sans_fetch(tmp_path):
+    cache = tmp_path / "osm.json"
+    assert ensure_osm_cache(cache, fetch=False) is None
+    assert not cache.exists()
 
 
 def test_complements_remplissent_et_forcent(tmp_path):

@@ -38,11 +38,20 @@ collecte (manifest + checksums), parsing PDF/txt, validation, exports CSV/JSON/P
 make install        # crée le venv et installe le paquet
 make collect-all    # télécharge sources/raw/ et vérifie les SHA-256
 make pipeline       # parse → validation → export dans data/exports/
-make geo            # table des gares normalisées + géocodage (source ministérielle ODC-BY)
+make geo            # table des gares normalisées + géocodage (ministère ODC-BY + repli OSM automatique)
 make serve          # API FastAPI sur http://127.0.0.1:8000 (docs : /docs)
 make check-updates  # vérifie en ligne si les sources du manifest ont changé
 make test           # tests unitaires (les tests d'intégration nécessitent sources/raw/)
 ```
+
+> **Sources protégées par Cloudflare** : les PDF SANEF/SAPN
+> (`autoroutes.sanef.com`) peuvent répondre `403` depuis un script ou un
+> datacenter. `make collect-all` vérifie d'abord les fichiers déjà présents
+> dans `sources/raw/` ; sinon, télécharger les PDF depuis un navigateur et les
+> déposer dans `sources/raw/` (leur SHA-256 est contrôlé par le manifest).
+> `make geo` télécharge pour sa part le cache OSM via Overpass s'il est
+> absent ; en cas d'échec réseau, le géocodage continue avec le seul
+> référentiel ministériel.
 
 ### Mise à jour annuelle
 

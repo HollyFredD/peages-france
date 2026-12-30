@@ -24,7 +24,12 @@ def main() -> None:
         how="diagonal_relaxed",
     )
     gates: dict[str, dict] = {}
-    for r in pl.read_parquet(exports / "gares.parquet").to_dicts():
+    # Ordre déterministe (l'ordre de `to_dicts()` dépend des group_by Polars).
+    gares_rows = sorted(
+        pl.read_parquet(exports / "gares.parquet").to_dicts(),
+        key=lambda r: (r["operateur"], r["nom_brut"]),
+    )
+    for r in gares_rows:
         if _is_non_gare(r["nom_brut"]):
             continue
         g = gates.setdefault(gate_id(r["nom_brut"]), {

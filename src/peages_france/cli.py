@@ -17,6 +17,7 @@ from peages_france.geo import (
     COMPLEMENTS_DEFAULT_PATH,
     OSM_DEFAULT_PATH,
     build_gares,
+    ensure_osm_cache,
     export_gares,
     geocode_complements,
     geocode_gares,
@@ -195,7 +196,16 @@ def geo(
         raise typer.Exit(code=1)
     gares, _summary = geocode_gares(gares, official)
     if not no_osm:
-        gares = geocode_osm_fallback(gares, osm_path)
+        try:
+            osm_cache = ensure_osm_cache(osm_path)
+        except Exception as exc:  # réseau / Overpass indisponible
+            osm_cache = None
+            typer.echo(
+                f"AVERTISSEMENT: cache OSM indisponible ({exc}) ; repli OSM ignoré.",
+                err=True,
+            )
+        if osm_cache is not None:
+            gares = geocode_osm_fallback(gares, osm_cache)
     if complements.exists():
         gares = geocode_complements(gares, complements)
     summary = summarize_geo(gares)

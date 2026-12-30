@@ -441,6 +441,22 @@ def fetch_osm_toll_booths(dest: str | Path = OSM_DEFAULT_PATH) -> Path:
     return dest
 
 
+def ensure_osm_cache(
+    path: str | Path = OSM_DEFAULT_PATH, *, fetch: bool = True
+) -> Path | None:
+    """Retourne le cache OSM, en le téléchargeant via Overpass s'il est absent.
+
+    Renvoie ``None`` si le cache est absent et que ``fetch`` est faux ; laisse
+    remonter les erreurs réseau pour que l'appelant puisse les signaler.
+    """
+    p = Path(path)
+    if p.exists():
+        return p
+    if not fetch:
+        return None
+    return fetch_osm_toll_booths(p)
+
+
 def _osm_normalize(name: str) -> str:
     return normalize_name(_direction_variant(_clean_qualifiers(name)))
 

@@ -162,7 +162,9 @@ Attribution à conserver dans toute réutilisation : ministère de la Transition
 ## Reste à faire (hors périmètre actuel)
 
 - Publication PyPI du paquet et embarquement éventuel des Parquet dans le wheel.
-- Rattachement des 141 gares non géocodées (complément OSM ou autre référentiel).
+- Les 12 gares sans coordonnées sont des marqueurs de grille non physiques
+  (`Système Ouvert`, `LIMITE …`, codes autoroutes) ; aucune gare physique ne
+  reste à rattacher (803/815 géocodées, 98,5 %).
 - Parsers des tarifs hors matrice (barrières à système ouvert, A86 Duplex, TML) si nécessaire.
 - Normalisation fine des noms de gares (codes opérateurs dans certains exports).
 
